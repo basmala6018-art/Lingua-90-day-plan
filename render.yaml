@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: cadence-english-studio
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/health
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: ./node_modules/.bin/tsx server.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://proxy.gonkabroker.com/v1
+      - key: DEEPSEEK_MODEL
+        value: deepseek-ai/DeepSeek-V4-Flash-0731
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FREE_TTS_TRIAL_DAYS
+        value: "7"
