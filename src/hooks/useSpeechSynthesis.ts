@@ -180,10 +180,10 @@ export function useSpeechSynthesis(): SpeechSynthesisState {
     const paused = pauseActiveSpeech();
     if (paused) {
       setIsPaused(true);
-    } else if (isSupported) {
+    } else if (isSpeaking && isSupported) {
       setError('Pause is not supported in this browser. Use Stop instead.');
     }
-  }, [isSupported]);
+  }, [isSpeaking, isSupported]);
 
   const resume = useCallback(() => {
     const resumed = resumeActiveSpeech();

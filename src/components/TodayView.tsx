@@ -18,6 +18,7 @@ import type {
   LearnerState,
   PersonalizedRoadmap,
   SkillType,
+  VideoResource,
 } from '../types/learning';
 import { ProgressRing } from './ProgressRing';
 import { ResourceCard } from './ResourceCard';
@@ -33,6 +34,7 @@ interface TodayViewProps {
   onOpenDrill: (skill: SkillType) => void;
   onOpenTutorDrawer: (prompt?: string) => void;
   onOpenRoadmap: () => void;
+  onOpenResource?: (resource: VideoResource) => void;
 }
 
 const DRILL_ITEMS: {
@@ -58,6 +60,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
   onOpenDrill,
   onOpenTutorDrawer,
   onOpenRoadmap,
+  onOpenResource,
 }) => {
   const lesson = getResolvedDayLesson(state.currentDay, roadmap);
   const phase = PHASE_MAP[lesson.phase];
@@ -298,7 +301,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
             <h2 className="font-display text-xl font-semibold text-slate-900">Featured Lesson Video</h2>
             <span className="text-xs text-slate-500">Day {lesson.day}</span>
           </div>
-          <ResourceCard resource={resource} />
+          <ResourceCard resource={resource} onOpen={onOpenResource} />
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
             Watch the short clip before or after your speaking drill to reinforce natural rhythm and phrasing.
           </p>

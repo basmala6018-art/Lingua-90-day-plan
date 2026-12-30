@@ -136,6 +136,10 @@ export interface VideoResource {
   summary: string;
   url: string;
   phase: PhaseId;
+  youtubeId?: string;
+  externalSearchUrl?: string;
+  keyTakeaways?: string[];
+  practicePrompt?: string;
 }
 
 export interface PlacementQuestion {

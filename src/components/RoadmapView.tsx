@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, ExternalLink, Flame, Lock, PlayCircle } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Flame, Lock, Play, PlayCircle } from 'lucide-react';
 import {
   PHASES,
   getResolvedDays,
   getResolvedWeekThemes,
 } from '../data/curriculum';
 import { getResourceById } from '../data/resources';
-import type { LearnerState, PersonalizedRoadmap, PhaseId } from '../types/learning';
+import type { LearnerState, PersonalizedRoadmap, PhaseId, VideoResource } from '../types/learning';
 import { FREE_PREVIEW_MAX_DAY } from '../types/supabase';
 import { SafeImage } from './SafeImage';
 
@@ -17,6 +17,7 @@ interface RoadmapViewProps {
   onOpenUpgrade?: () => void;
   onSelectDay: (day: number) => void;
   onRetakePlacement: () => void;
+  onOpenResource?: (resource: VideoResource) => void;
 }
 
 export const RoadmapView: React.FC<RoadmapViewProps> = ({
@@ -26,6 +27,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onOpenUpgrade,
   onSelectDay,
   onRetakePlacement,
+  onOpenResource,
 }) => {
   const [selectedPhase, setSelectedPhase] = useState<'all' | PhaseId>('all');
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
@@ -54,9 +56,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   );
 
   // Free tier strictly previews Days 1-7; Days 8-90 require live active 90-day pass
-  const effectiveMaxDay = isPassActive
-    ? progressionUnlockedDay
-    : Math.min(FREE_PREVIEW_MAX_DAY, Math.max(FREE_PREVIEW_MAX_DAY, progressionUnlockedDay));
+  const effectiveMaxDay = isPassActive ? progressionUnlockedDay : FREE_PREVIEW_MAX_DAY;
 
   const handleDayClick = (day: number) => {
     if (!isPassActive && day > FREE_PREVIEW_MAX_DAY) {
@@ -361,15 +361,26 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
                     {isUnlocked && (
                       <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
-                        <a
-                          href={resource.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-800 truncate"
-                        >
-                          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          <span className="truncate">{resource.platform}: {resource.skill}</span>
-                        </a>
+                        {onOpenResource ? (
+                          <button
+                            type="button"
+                            onClick={() => onOpenResource(resource)}
+                            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-800 truncate"
+                          >
+                            <Play className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
+                            <span className="truncate">Watch: {resource.skill}</span>
+                          </button>
+                        ) : (
+                          <a
+                            href={resource.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-800 truncate"
+                          >
+                            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{resource.platform}: {resource.skill}</span>
+                          </a>
+                        )}
                         <span className="text-slate-400 tabular-nums shrink-0">{resource.duration}</span>
                       </div>
                     )}

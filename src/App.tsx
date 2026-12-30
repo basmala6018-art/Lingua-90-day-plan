@@ -24,6 +24,7 @@ import type {
   PersonalizedRoadmap,
   PlacementResult,
   SkillType,
+  VideoResource,
 } from './types/learning';
 import { FREE_PREVIEW_MAX_DAY } from './types/supabase';
 import { AccessPendingGate } from './components/AccessPendingGate';
@@ -33,6 +34,7 @@ import { AuthGate } from './components/AuthGate';
 import { DrillsView } from './components/DrillsView';
 import { PlacementTest } from './components/PlacementTest';
 import { ResourcesView } from './components/ResourcesView';
+import { ResourceViewerModal } from './components/ResourceViewerModal';
 import { RoadmapView } from './components/RoadmapView';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { TodayView } from './components/TodayView';
@@ -76,6 +78,8 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tutorDrawerOpen, setTutorDrawerOpen] = useState(false);
   const [pendingTutorPrompt, setPendingTutorPrompt] = useState<string | undefined>(undefined);
+  const [viewerResource, setViewerResource] = useState<VideoResource | null>(null);
+  const [viewerPlaylist, setViewerPlaylist] = useState<VideoResource[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
   const isPassActive = !isConfigured || hasActiveAccess || adminPasscodeActive;
@@ -139,6 +143,11 @@ export default function App() {
   }, [toast]);
 
   const showToast = (message: string) => setToast(message);
+
+  const handleOpenResource = (resource: VideoResource, playlist: VideoResource[] = []) => {
+    setViewerResource(resource);
+    setViewerPlaylist(playlist);
+  };
 
   const handleAdminUnlocked = () => {
     setActiveTab('admin');
@@ -459,6 +468,7 @@ export default function App() {
             onOpenDrill={handleOpenDrill}
             onOpenTutorDrawer={handleOpenTutorDrawer}
             onOpenRoadmap={() => setActiveTab('roadmap')}
+            onOpenResource={(res) => handleOpenResource(res)}
           />
         )}
 
@@ -470,6 +480,7 @@ export default function App() {
             onOpenUpgrade={() => setShowUpgradeGate(true)}
             onSelectDay={handleSelectDay}
             onRetakePlacement={() => setShowPlacement(true)}
+            onOpenResource={(res) => handleOpenResource(res)}
           />
         )}
 
@@ -484,7 +495,12 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'resources' && <ResourcesView defaultLevel={state.cefrLevel} />}
+        {activeTab === 'resources' && (
+          <ResourcesView
+            defaultLevel={state.cefrLevel}
+            onOpenResource={handleOpenResource}
+          />
+        )}
 
         {activeTab === 'tutor' && (
           <div className="space-y-4">
@@ -584,6 +600,15 @@ export default function App() {
           canClose={state.hasCompletedPlacement}
         />
       )}
+
+      {/* In-App Video & Study Resource Viewer */}
+      <ResourceViewerModal
+        resource={viewerResource}
+        playlist={viewerPlaylist}
+        onClose={() => setViewerResource(null)}
+        onSelectResource={(next) => setViewerResource(next)}
+        onAskTutor={(prompt) => handleOpenTutorDrawer(prompt)}
+      />
 
       {/* Hidden Admin Key Icon (bottom-left corner when locked) */}
       {!isAdmin && !adminPasscodeActive && (
