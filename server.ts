@@ -634,6 +634,7 @@ function normalizeSpeechRate(value: unknown, slow: boolean): number {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {

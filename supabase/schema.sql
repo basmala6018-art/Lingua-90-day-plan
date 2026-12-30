@@ -431,7 +431,14 @@ END;
 $$;
 
 -- 12. HOURLY PG_CRON EXPIRATION JOB (two-layer 90-day revocation)
-CREATE EXTENSION IF NOT EXISTS pg_cron;
+DO $$
+BEGIN
+  CREATE EXTENSION IF NOT EXISTS pg_cron;
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE NOTICE 'pg_cron extension could not be enabled automatically (%). Enable it in Dashboard > Database > Extensions if desired.', SQLERRM;
+END;
+$$;
 
 CREATE OR REPLACE FUNCTION public.expire_overdue_profiles()
 RETURNS INTEGER
