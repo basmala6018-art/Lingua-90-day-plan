@@ -1,0 +1,6 @@
+{
+  "name": "Cadence — 90-Day English Studio",
+  "description": "A mobile-first 90-day English learning program with CEFR placement, five daily skill drills, curated resources, and an interactive AI tutor.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
