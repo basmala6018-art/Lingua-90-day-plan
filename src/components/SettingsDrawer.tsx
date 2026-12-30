@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { LearnerState } from '../types/learning';
+import { WhatsAppContactButton } from './WhatsAppContactButton';
 
 interface SettingsDrawerProps {
   open: boolean;
@@ -396,6 +397,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               )}
             </section>
           )}
+
+          {/* Contact Support via WhatsApp */}
+          <section className="space-y-2.5 border-t border-slate-200 pt-6">
+            <h3 className="font-display text-sm font-semibold text-slate-900">Need Help?</h3>
+            <p className="text-xs text-slate-500">
+              Questions about lessons, access, or InstaPay verification? Message us directly on WhatsApp.
+            </p>
+            <WhatsAppContactButton variant="inline" />
+          </section>
 
           {/* Reset Learning Drills */}
           <section className="space-y-3 border-t border-slate-200 pt-6">

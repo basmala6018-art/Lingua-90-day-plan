@@ -39,6 +39,7 @@ import { RoadmapView } from './components/RoadmapView';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { TodayView } from './components/TodayView';
 import { TutorPanel } from './components/TutorPanel';
+import { WhatsAppContactButton } from './components/WhatsAppContactButton';
 
 const BASE_NAV_ITEMS: {
   id: AppTab;
@@ -613,6 +614,15 @@ export default function App() {
       {/* Hidden Admin Key Icon (bottom-left corner when locked) */}
       {!isAdmin && !adminPasscodeActive && (
         <AdminKeyButton aboveMobileNav onUnlocked={handleAdminUnlocked} />
+      )}
+
+      {/* WhatsApp Contact Us Button (bottom-right corner, hidden on mobile Tutor tab to keep input clear) */}
+      {activeTab !== 'admin' && !tutorDrawerOpen && (
+        <WhatsAppContactButton
+          variant="floating"
+          aboveMobileNav
+          hideOnMobile={activeTab === 'tutor'}
+        />
       )}
 
       {/* Subtle Toast Confirmation */}

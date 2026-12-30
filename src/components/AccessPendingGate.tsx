@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Clock, Loader2, LogOut, RefreshCw, ShieldAlert, Upload } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AdminKeyButton } from './AdminKeyButton';
+import { WhatsAppContactButton } from './WhatsAppContactButton';
 
 interface AccessPendingGateProps {
   onAdminUnlocked?: () => void;
@@ -283,6 +284,10 @@ export const AccessPendingGate: React.FC<AccessPendingGateProps> = ({
                 ))}
               </div>
             )}
+            <div className="pt-2 border-t border-slate-100 space-y-2">
+              <p className="text-xs text-slate-500">Need help with your InstaPay payment?</p>
+              <WhatsAppContactButton variant="inline" />
+            </div>
           </div>
         </div>
       </div>
